@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Beauty & OOTD</title>
+<style>
+:root{--bg:#f4f0e8;--rose:#8a6f5e;--ink:#2f2a26;--card:#fbf9f4;--line:#d9d0c1;--sage:#7d8b76}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Serif TC","Songti TC",Georgia,serif;background:var(--bg);color:var(--ink);letter-spacing:.02em}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:34px 22px 10px;max-width:900px;margin:auto;border-bottom:1px solid var(--ink)}
+header h1{font-size:26px;margin:0;font-weight:400;font-style:italic;letter-spacing:.08em}
+button{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--ink);border-radius:0;padding:7px 14px;background:var(--ink);color:var(--bg);letter-spacing:.1em;text-transform:uppercase}
+button.g{background:transparent;color:var(--ink)}button.s{padding:3px 9px;font-size:11px}
+nav{display:flex;gap:22px;padding:14px 22px;max-width:900px;margin:auto}nav button{background:none;color:#8c8377;border:0;border-bottom:1px solid transparent;padding:4px 0}nav button.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+main{max-width:900px;margin:auto;padding:0 22px 70px}form{background:var(--card);padding:18px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:7px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;background:transparent;color:var(--ink)}input[type=color]{height:34px;padding:0;border:0}
+label{font-size:11px;color:#8c8377;text-transform:uppercase;letter-spacing:.14em}.card{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+.card img{width:90px;height:115px;object-fit:cover;filter:saturate(.85)}.sw{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #0003;vertical-align:middle}
+.exp{color:#a3402f}.warn{color:#b07a22}.grow{flex:1}.use{font-size:13px;color:#4a443d;margin-top:6px;white-space:pre-wrap;border-left:2px solid var(--sage);padding-left:10px}
+a.yt{font-size:12px;color:var(--sage);letter-spacing:.08em;text-transform:uppercase}.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat div{background:var(--card);border:1px solid var(--line);padding:16px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.stat b{font-size:28px;display:block;font-weight:400;font-style:italic;color:var(--rose);text-transform:none}.hide{display:none}
+</style></head><body>
+<header><h1 id="title"></h1><div><button class="g s" onclick="toggleLang()">中/EN</button></div></header>
+<nav><button id="t-c" onclick="tab('c')"></button><button id="t-o" onclick="tab('o')"></button><button id="t-s" onclick="tab('s')"></button><button id="t-d" onclick="tab('d')"></button></nav>
+<main>
+<section id="c"><form id="cf" onsubmit="addC(event)">
+<div><label data-i="cat"></label><select name="cat"><option value="Skincare">Skincare</option><option value="Base">Base</option><option value="Eye">Eye shadow</option><option value="Lip">Lip</option><option value="Nails">Nails</option><option value="Hair">Hair</option><option value="Fragrance">Fragrance</option></select></div>
+<div><label data-i="brand"></label><input name="brand" required></div><div><label data-i="name"></label><input name="name" required></div>
+<div><label data-i="shade"></label><input name="shade"></div><div><label data-i="color"></label><input type="color" name="color" value="#c9798a"></div>
+<div><label data-i="price"></label><input type="number" name="price" min="0" step="0.1"></div>
+<div><label data-i="where"></label><select name="where"><option>Official</option><option>Parallel import</option><option>Online</option></select></div>
+<div><label data-i="opened"></label><input type="date" name="opened"></div><div><label data-i="pao"></label><input type="number" name="pao" placeholder="12" min="1"></div>
+<div style="grid-column:1/-1"><label data-i="usage"></label><textarea name="usage" rows="3" placeholder="用法 (中文),留空會自動填入建議"></textarea></div><div style="grid-column:1/-1"><label data-i="yt"></label><input type="url" name="yt" placeholder="https://www.youtube.com/watch?v=..."></div><div style="align-self:end"><button data-i="add"></button></div></form><div id="cl"></div></section>
+<section id="o" class="hide"><form id="of" onsubmit="addO(event)">
+<div><label data-i="date"></label><input type="date" name="date" required></div>
+<div><label data-i="occ"></label><input name="occ"></div><div><label data-i="top"></label><input name="top"></div>
+<div><label data-i="bottom"></label><input name="bottom"></div><div><label data-i="bag"></label><input name="bag"></div>
+<div><label data-i="lip"></label><input type="color" name="lip" value="#b5485d"></div><div><label data-i="eye"></label><input type="color" name="eye" value="#c9a27e"></div>
+<div><label data-i="nail"></label><input type="color" name="nail" value="#e8c4c4"></div><div><label data-i="photo"></label><input type="file" name="photo" accept="image/*"></div>
+<div style="grid-column:1/-1"><label data-i="note"></label><textarea name="note" rows="2"></textarea></div>
+<div style="align-self:end"><button data-i="add"></button></div></form><div id="ol"></div></section>
+<section id="s" class="hide"><div class="stat" id="st"></div><div id="sl"></div></section>
+<section id="d" class="hide"><p id="dtext"></p><button onclick="exp()" data-i="export"></button> <button class="g" onclick="document.getElementById('imp').click()" data-i="import"></button>
+<input id="imp" type="file" accept=".json" class="hide" onchange="imp(event)"></section>
+</main>
+<script>
+const T={zh:{usage:"用法 (中文)",yt:"YouTube 教學連結",watch:"Watch tutorial",search:"Find tutorial",title:"Beauty & OOTD Journal",c:"化妝品",o:"OOTD",s:"統計",d:"分享/備份",cat:"類別",brand:"品牌",name:"產品名",shade:"色號",color:"代表色",price:"價錢 (HKD)",where:"購買途徑",opened:"開封日",pao:"PAO (月)",add:"新增",date:"日期",occ:"場合",top:"上衣",bottom:"下裝",bag:"袋/鞋",lip:"唇色",eye:"眼影色",nail:"指甲色",photo:"相片",note:"備註",export:"匯出資料",import:"匯入資料",use:"用過+1",del:"刪除",uses:"次",expd:"到期",cpu:"每次成本",items:"產品數",total:"總花費",avg:"平均每件",soon:"30日內到期",lowuse:"未用過的產品",dtext:"資料只存在這部手機/瀏覽器。想同好友分享:按「匯出」傳檔案俾佢,對方在自己的版本按「匯入」。相片會壓縮儲存。",sugg:"配色提示:今日唇色可配上衣主色;冷色衣配莓紅/玫瑰,暖色衣配珊瑚/磚紅。"},
+en:{usage:"How to use (中文)",yt:"YouTube tutorial link",watch:"Watch tutorial",search:"Find tutorial",title:"Beauty & OOTD Journal",c:"Cosmetics",o:"OOTD",s:"Stats",d:"Share / Backup",cat:"Category",brand:"Brand",name:"Product",shade:"Shade",color:"Colour",price:"Price (HKD)",where:"Source",opened:"Opened",pao:"PAO (months)",add:"Add",date:"Date",occ:"Occasion",top:"Top",bottom:"Bottom",bag:"Bag/Shoes",lip:"Lip",eye:"Eye",nail:"Nails",photo:"Photo",note:"Notes",export:"Export data",import:"Import data",use:"Used +1",del:"Delete",uses:"uses",expd:"Expires",cpu:"Cost/use",items:"Products",total:"Total spent",avg:"Avg/item",soon:"Expiring in 30 days",lowuse:"Never used",dtext:"Data stays in this browser. To share with a friend: Export and send the file; they Import it on their copy. Photos are compressed.",sugg:"Tip: match lip colour to your top. Cool tops suit berry/rose, warm tops suit coral/brick."}};
+let L=localStorage.lang||"en",D=JSON.parse(localStorage.beautyD||'{"c":[],"o":[]}');
+const TIPS={Skincare:"1. 潔面後使用\n2. 由稀至稠,先精華後面霜\n3. 日間最後加防曬",Base:"1. 護膚後等1-2分鐘\n2. 由面中心向外輕推\n3. 用海綿輕拍定妝",Eye:"1. 先上眼部打底\n2. 淺色鋪滿眼窩,中間色加深眼褶\n3. 深色畫外眼角,用掃暈開邊緣\n4. 眼頭可用亮色提亮",Lip:"1. 先潤唇\n2. 由唇中心向外塗\n3. 用紙巾輕按去多餘油分",Nails:"1. 打磨、清潔甲面\n2. 薄塗底膠,照燈\n3. 色膠兩層,每層照燈\n4. 封層照燈後抹清潔",Hair:"1. 毛巾吸乾水份\n2. 噴熱保護後再用工具\n3. 分區處理",Fragrance:"噴在手腕、頸側等脈搏位置,距離約15cm,不要磨擦"};
+const save=()=>localStorage.beautyD=JSON.stringify(D),t=k=>T[L][k];
+function toggleLang(){L=L=="zh"?"en":"zh";localStorage.lang=L;render()}
+function tab(x){["c","o","s","d"].forEach(i=>{document.getElementById(i).classList.toggle("hide",i!=x);document.getElementById("t-"+i).classList.toggle("on",i==x)})}
+function expDate(p){if(!p.opened||!p.pao)return null;const d=new Date(p.opened);d.setMonth(d.getMonth()+ +p.pao);return d}
+function days(d){return Math.round((d-new Date())/864e5)}
+function addC(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.uses=0;if(!f.usage)f.usage=TIPS[f.cat]||"";f.id=Date.now();D.c.push(f);save();e.target.reset();render()}
+function addO(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),file=f.photo;f.id=Date.now();
+const fin=()=>{D.o.unshift(f);save();e.target.reset();render()};
+if(file&&file.size){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,500/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);f.photo=c.toDataURL("image/jpeg",.7);fin()};im.src=r.result};r.readAsDataURL(file)}else{f.photo="";fin()}}
+function use(id){const p=D.c.find(x=>x.id==id);p.uses++;save();render()}
+function del(k,id){D[k]=D[k].filter(x=>x.id!=id);save();render()}
+function exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="beauty-ootd.json";a.click()}
+function imp(e){const r=new FileReader();r.onload=()=>{D=JSON.parse(r.result);save();render()};r.readAsText(e.target.files[0])}
+function render(){
+document.title=t("title");document.getElementById("title").textContent=t("title");
+["c","o","s","d"].forEach(i=>document.getElementById("t-"+i).textContent=t(i));
+document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+document.getElementById("dtext").textContent=t("dtext");
+document.getElementById("cl").innerHTML=D.c.map(p=>{const e=expDate(p),dl=e?days(e):null,cls=dl!==null&&dl<0?"exp":dl!==null&&dl<=30?"warn":"";
+const cpu=p.price&&p.uses?(p.price/p.uses).toFixed(1):"-";
+return `<div class="card"><span class="sw" style="background:${p.color}"></span><div class="grow"><b>${p.brand} ${p.name}</b> ${p.shade||""}<br><small>${p.cat} · ${p.where} · HK$${p.price||0} · ${p.uses} ${t("uses")} · ${t("cpu")} ${cpu}</small>${e?`<br><small class="${cls}">${t("expd")}: ${e.toISOString().slice(0,10)} (${dl}d)</small>`:""}${p.usage?`<div class="use">${p.usage.replace(/</g,"&lt;")}</div>`:""}${p.yt?`<br><a class="yt" target="_blank" rel="noopener" href="${p.yt}">&#9654; ${t("watch")}</a>`:p.cat=="Eye"?`<br><a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.brand+" "+p.name+" eyeshadow tutorial")}">&#9654; ${t("search")}</a>`:""}</div>
+<button class="s" onclick="use(${p.id})">${t("use")}</button><button class="s g" onclick="del('c',${p.id})">${t("del")}</button></div>`}).join("");
+document.getElementById("ol").innerHTML=D.o.map(o=>`<div class="card">${o.photo?`<img src="${o.photo}">`:""}<div class="grow"><b>${o.date}</b> ${o.occ||""}<br><small>${[o.top,o.bottom,o.bag].filter(Boolean).join(" / ")}</small><br>
+${t("lip")} <span class="sw" style="background:${o.lip}"></span> ${t("eye")} <span class="sw" style="background:${o.eye}"></span> ${t("nail")} <span class="sw" style="background:${o.nail}"></span><br><small>${o.note||""}</small></div><button class="s g" onclick="del('o',${o.id})">${t("del")}</button></div>`).join("");
+const tot=D.c.reduce((a,p)=>a+ +(p.price||0),0),soon=D.c.filter(p=>{const e=expDate(p);return e&&days(e)<=30}).length,nu=D.c.filter(p=>!p.uses);
+document.getElementById("st").innerHTML=[[t("items"),D.c.length],[t("total"),"HK$"+tot.toFixed(0)],[t("avg"),"HK$"+(D.c.length?(tot/D.c.length).toFixed(0):0)],[t("soon"),soon]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join("");
+document.getElementById("sl").innerHTML=`<h3>${t("lowuse")}</h3>`+nu.map(p=>`<div>• ${p.brand} ${p.name}</div>`).join("")+`<p><small>${t("sugg")}</small></p>`}
+tab("c");render();
+</script></body></html>
